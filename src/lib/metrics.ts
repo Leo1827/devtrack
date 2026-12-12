@@ -56,8 +56,18 @@ export function computeMetrics(state: DevTrackState) {
   const end = parseLocalDate(endDateStr) || new Date(today);
   const msPerDay = 86400000;
 
-  const elapsedDays = today < start ? 0 : Math.floor((today - start) / msPerDay);
-  const remainingDays = today > end ? 0 : Math.max(0, Math.ceil((end - today) / msPerDay));
+  const elapsedDays =
+  today < start
+    ? 0
+    : Math.floor((today.getTime() - start.getTime()) / msPerDay);
+
+const remainingDays =
+  today > end
+    ? 0
+    : Math.max(
+        0,
+        Math.ceil((end.getTime() - today.getTime()) / msPerDay)
+      );
   const currentMonth =
     today < start ? 1 : Math.min(9, Math.max(1, Math.ceil((elapsedDays + 1) / 30)));
 
