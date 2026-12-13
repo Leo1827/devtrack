@@ -34,6 +34,8 @@ import { useEvaluationForm } from './views/evaluations/useEvaluationForm';
 import StatisticsView from './views/statistics/StatisticsView';
 import ResourcesView from './views/resources/ResourcesView';
 import { useResourceForm } from './views/resources/useResourceForm';
+import FinanceView from './views/finances/FinanceView';
+import FitnessView from './views/fitness/FitnessView';
 import SettingsView from './views/settings/SettingsView';
 import { useSettingsForm } from './views/settings/useSettingsForm';
 
@@ -143,6 +145,10 @@ export default function DevTrackApp() {
         return <EvaluationsView evaluations={state.evaluations} form={evaluationForm} />;
       case 'statistics':
         return <StatisticsView state={state} metrics={metrics} />;
+      case 'finances':
+        return <FinanceView />;
+      case 'fitness':
+        return <FitnessView />;
       case 'resources':
         return <ResourcesView resources={state.resources} form={resourceForm} />;
       case 'settings':

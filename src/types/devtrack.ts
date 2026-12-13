@@ -8,6 +8,8 @@ export type ViewName =
   | 'evaluations'
   | 'statistics'
   | 'resources'
+  | 'finances'
+  | 'fitness'
   | 'settings';
 
 export type ActivityStatus =

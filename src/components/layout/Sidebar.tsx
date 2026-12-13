@@ -1,7 +1,10 @@
 import { ArrowUpRight, Terminal, X } from 'lucide-react';
 import { ViewName } from '@/types/devtrack';
 import { formatDurationHMS } from '@/lib/metrics';
+import { signOut } from '@/components/auth/AuthGate';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import { navItems } from '@/config/navigation';
+import { Fragment } from 'react';
 
 interface SidebarProps {
   sidebarOpen: boolean;
@@ -60,22 +63,42 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, currentView, setC
 
         <nav className="sidebar-nav">
           {navItems.map((item) => (
-            <button
-              key={item.view}
-              className={`nav-item ${currentView === item.view ? 'active' : ''}`}
-              aria-current={currentView === item.view ? 'page' : 'false'}
-              onClick={() => {
-                setCurrentView(item.view);
-                setSidebarOpen(false);
-              }}
-            >
-              {item.icon}
-              <span>{item.label}</span>
-            </button>
+            <Fragment key={item.view}>
+              {item.section && (
+                <div
+                  style={{
+                    marginTop: 8,
+                    padding: '10px 12px 4px',
+                    borderTop: '1px solid rgba(128,128,128,0.25)',
+                    fontSize: 11,
+                    textTransform: 'uppercase',
+                    color: 'var(--text-muted)'
+                  }}
+                >
+                  {item.section}
+                </div>
+              )}
+              <button
+                className={`nav-item ${currentView === item.view ? 'active' : ''}`}
+                aria-current={currentView === item.view ? 'page' : 'false'}
+                onClick={() => {
+                  setCurrentView(item.view);
+                  setSidebarOpen(false);
+                }}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            </Fragment>
           ))}
         </nav>
 
         <div className="sidebar-footer">
+          {isSupabaseConfigured && (
+            <button className="btn btn-secondary" style={{ width: '100%', marginBottom: 10 }} onClick={() => signOut()}>
+              Cerrar sesión
+            </button>
+          )}
           <div className="progress-compact">
             <div className="progress-compact-header">
               <span>Progreso Global</span>
