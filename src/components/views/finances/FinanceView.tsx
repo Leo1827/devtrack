@@ -58,7 +58,6 @@ export default function FinanceView() {
             ))}
           </section>
           <FinanceCharts data={data} month={month} />
-          <BudgetCard finances={finances} movements={ofMonth} />
         </>
       )}
       {tab === 'Deudas' && <DebtsCard finances={finances} />}
